@@ -18,7 +18,8 @@
     despido_justificado: 'Despido alegado justificado por el empleador',
     dimision_trabajador: 'Dimisión del trabajador (por falta del empleador)',
     renuncia_trabajador: 'Renuncia / desahucio del trabajador',
-    mutuo_acuerdo: 'Mutuo acuerdo'
+    mutuo_acuerdo: 'Mutuo acuerdo',
+    otro: 'Otro motivo'
   };
 
   var STEP_TITLES = {
@@ -337,7 +338,7 @@
     } else {
       preavisoNetDays = 0;
       preavisoAmount = 0;
-      preavisoRule = 'No aplica en renuncia del trabajador o mutuo acuerdo.';
+      preavisoRule = 'No aplica en renuncia del trabajador, mutuo acuerdo u otro motivo.';
     }
 
     // 2. Cesantía
@@ -356,7 +357,7 @@
     } else {
       cesantiaDays = 0;
       cesantiaAmount = 0;
-      cesantiaRule = 'No aplica cesantía legal en renuncia voluntaria o mutuo acuerdo.';
+      cesantiaRule = 'No aplica cesantía legal en renuncia voluntaria, mutuo acuerdo u otro motivo.';
     }
 
     // 3. Vacaciones
@@ -784,7 +785,14 @@
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
+  function setToolView(viewName) {
+    var isWizard = viewName === 'wizard';
+    $('viewHome').classList.toggle('hidden', isWizard);
+    $('viewWizard').classList.toggle('hidden', !isWizard);
+  }
+
   function setStep(stepNum) {
+    setToolView('wizard');
     state.currentStep = stepNum;
     showValidationErrors([]);
 
@@ -1023,12 +1031,19 @@
           '</div>' +
           '<div>' +
             (isActive
-              ? '<a href="#herramienta" class="btn btn-accent btn-block">Usar calculadora ahora &rarr;</a>'
+              ? '<button type="button" class="btn btn-accent btn-block" data-open-wizard="1">Usar calculadora ahora &rarr;</button>'
               : '<button type="button" class="btn btn-outline btn-block" disabled>Próximamente</button>') +
           '</div>' +
         '</div>'
       );
     }).join('');
+
+    grid.querySelectorAll('[data-open-wizard]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setStep(1);
+        $('herramienta').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
   }
 
   function runCalculationAndGo(targetStep) {
@@ -1125,8 +1140,28 @@
     if (typeof cb === 'function') cb();
   });
 
-  $('btnHeroSample').addEventListener('click', loadSample);
+  $('navOpenTool').addEventListener('click', function () {
+    setStep(state.currentStep || 1);
+  });
+
+  $('heroStartCalc').addEventListener('click', function () {
+    setStep(1);
+  });
+
+  $('heroLoadSample').addEventListener('click', loadSample);
+  $('btnLoadSampleTop').addEventListener('click', loadSample);
   $('btnSample').addEventListener('click', loadSample);
+
+  $('btnGoHome').addEventListener('click', function () {
+    setToolView('home');
+    renderSavedCases();
+  });
+
+  $('btnBackHome1').addEventListener('click', function () {
+    setToolView('home');
+    renderSavedCases();
+  });
+
   $('btnSaveCase').addEventListener('click', saveCurrentCase);
   $('btnSaveCaseEnd').addEventListener('click', saveCurrentCase);
   $('btnRefreshCases').addEventListener('click', function () {
@@ -1152,7 +1187,7 @@
     showToast('Archivo JSON exportado.', 'success');
   });
 
-  $('btnImportJson').addEventListener('click', function () { $('jsonFileInput').click(); });
+  $('btnImportJsonTop').addEventListener('click', function () { $('jsonFileInput').click(); });
   $('jsonFileInput').addEventListener('change', function (ev) {
     var file = ev.target.files && ev.target.files[0];
     ev.target.value = '';
@@ -1165,6 +1200,7 @@
         state.currentCaseId = null;
         populateFormData(caseData);
         setStep(1);
+        $('herramienta').scrollIntoView({ behavior: 'smooth' });
         showToast('Caso importado correctamente.', 'success');
       } catch (e) {
         showToast('El archivo JSON no es válido.', 'error');

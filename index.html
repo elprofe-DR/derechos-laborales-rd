@@ -14,8 +14,10 @@
     <div class="topbar-inner">
       <a href="#inicio" class="brand" id="brandHomeLink">
         <span class="brand-badge">RD · Ley 16-92</span>
-        <h1>Derechos Laborales RD</h1>
-        <p>Guía clara, calculadora y borradores ciudadanos</p>
+        <div class="brand-text">
+          <h1>Derechos Laborales RD</h1>
+          <p>Guía clara, calculadora y borradores ciudadanos</p>
+        </div>
       </a>
 
       <nav class="main-nav" aria-label="Navegación principal">
@@ -247,305 +249,307 @@
           </p>
         </div>
 
-        <div class="tool-toolbar">
-          <button class="btn btn-outline btn-sm" id="btnGoHome" type="button">Catálogo y casos guardados</button>
-          <button class="btn btn-outline btn-sm" id="btnLoadSampleTop" type="button">Cargar ejemplo</button>
-          <button class="btn btn-outline btn-sm" id="btnImportJsonTop" type="button">Importar caso (.json)</button>
-          <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden" />
-        </div>
-
-        <!-- VISTA INICIAL DE LA HERRAMIENTA: CATÁLOGO ESCALABLE + CASOS GUARDADOS -->
-        <div id="viewHome">
-          <div class="card">
-            <h3>Trámites y asistentes disponibles</h3>
-            <p class="muted-text">
-              Arquitectura modular preparada para incorporar nuevos trámites ciudadanos de República Dominicana. Selecciona el módulo activo:
-            </p>
-            <div id="proceduresGrid" class="grid-2"></div>
+        <div class="tool-shell">
+          <div class="tool-toolbar">
+            <button class="btn btn-outline btn-sm" id="btnGoHome" type="button">Catálogo y casos guardados</button>
+            <button class="btn btn-outline btn-sm" id="btnLoadSampleTop" type="button">Cargar ejemplo</button>
+            <button class="btn btn-outline btn-sm" id="btnImportJsonTop" type="button">Importar caso (.json)</button>
+            <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden" />
           </div>
 
-          <div class="card">
-            <div class="card-flex-head">
-              <h3>Casos guardados en este dispositivo</h3>
-              <button class="btn btn-outline btn-sm" id="btnRefreshCases" type="button">Actualizar lista</button>
+          <!-- VISTA INICIAL DE LA HERRAMIENTA: CATÁLOGO ESCALABLE + CASOS GUARDADOS -->
+          <div id="viewHome">
+            <div class="card">
+              <h3>Trámites y asistentes disponibles</h3>
+              <p class="muted-text">
+                Arquitectura modular preparada para incorporar nuevos trámites ciudadanos de República Dominicana. Selecciona el módulo activo:
+              </p>
+              <div id="proceduresGrid" class="grid-2"></div>
             </div>
-            <div id="savedCasesList"></div>
-          </div>
-        </div>
 
-        <!-- VISTA ASISTENTE GUIADO (5 PASOS) -->
-        <div id="viewWizard" class="hidden">
-          <div class="card wizard-header-card">
-            <div>
-              <span class="badge badge-active">República Dominicana · Ley 16-92</span>
-              <h3>Reclamo de prestaciones y derechos laborales</h3>
-            </div>
-            <div class="wizard-tools">
-              <button class="btn btn-outline btn-sm" id="btnSample" type="button">Cargar ejemplo</button>
-              <button class="btn btn-outline btn-sm" id="btnSaveCase" type="button">Guardar caso</button>
-              <button class="btn btn-outline btn-sm" id="btnExportJson" type="button">Exportar JSON</button>
-              <button class="btn btn-danger btn-sm" id="btnResetForm" type="button">Limpiar</button>
+            <div class="card saved-cases-card">
+              <div class="card-flex-head">
+                <h3>Casos guardados en este dispositivo</h3>
+                <button class="btn btn-outline btn-sm" id="btnRefreshCases" type="button">Actualizar lista</button>
+              </div>
+              <div id="savedCasesList"></div>
             </div>
           </div>
 
-          <!-- Barra de progreso -->
-          <div class="progress-wrap">
-            <div class="progress-header">
-              <span id="progressLabel">Paso 1 de 5: Trabajador y empleador</span>
-              <span id="progressPercent">20%</span>
-            </div>
-            <div class="progress-bar-bg">
-              <div class="progress-bar-fill" id="progressFill" style="width:20%;"></div>
-            </div>
-          </div>
-
-          <!-- Navegación por pestañas de pasos -->
-          <div class="stepper" id="stepper" role="tablist" aria-label="Pasos del asistente">
-            <button class="step-pill current" data-step="1" type="button">1. Partes</button>
-            <button class="step-pill" data-step="2" type="button">2. Fechas y salario</button>
-            <button class="step-pill" data-step="3" type="button">3. Derechos y pruebas</button>
-            <button class="step-pill" data-step="4" type="button">4. Resultado</button>
-            <button class="step-pill" data-step="5" type="button">5. Documentos</button>
-          </div>
-
-          <!-- Caja de errores de validación -->
-          <div id="validationBox" class="alert-box alert-danger hidden" role="alert">
-            <strong>Revisa estos campos antes de continuar:</strong>
-            <ul id="validationErrors" class="error-list"></ul>
-          </div>
-
-          <!-- PASO 1: DATOS DE LAS PARTES -->
-          <div class="card step-panel" data-step="1">
-            <h3>Paso 1: Datos del trabajador(a) y del empleador</h3>
-            <p class="muted-text">Estos datos completarán automáticamente las cartas, la solicitud de conciliación y el borrador de demanda.</p>
-
-            <div class="field">
-              <label for="case_name">Nombre para identificar este caso en tu dispositivo</label>
-              <input type="text" id="case_name" placeholder="Ej. Reclamo laboral - Juan Pérez" />
-            </div>
-
-            <h4>Datos del trabajador(a)</h4>
-            <div class="grid-2">
-              <div class="field">
-                <label for="trabajador_nombre">Nombre completo *</label>
-                <input type="text" id="trabajador_nombre" placeholder="Ej. María Elena Pérez Gómez" autocomplete="name" />
+          <!-- VISTA ASISTENTE GUIADO (5 PASOS) -->
+          <div id="viewWizard" class="hidden">
+            <div class="card wizard-header-card">
+              <div>
+                <span class="badge badge-active">República Dominicana · Ley 16-92</span>
+                <h3>Reclamo de prestaciones y derechos laborales</h3>
               </div>
-              <div class="field">
-                <label for="trabajador_cedula">Cédula de identidad (opcional)</label>
-                <input type="text" id="trabajador_cedula" placeholder="Ej. 001-1234567-8" />
-              </div>
-              <div class="field">
-                <label for="trabajador_puesto">Puesto o cargo desempeñado</label>
-                <input type="text" id="trabajador_puesto" placeholder="Ej. Vendedor, Chofer, Auxiliar" />
-              </div>
-              <div class="field">
-                <label for="trabajador_telefono">Teléfono de contacto</label>
-                <input type="tel" id="trabajador_telefono" placeholder="Ej. 809-555-0100" />
-              </div>
-              <div class="field">
-                <label for="trabajador_correo">Correo electrónico (opcional)</label>
-                <input type="email" id="trabajador_correo" placeholder="Ej. correo@ejemplo.com" />
-              </div>
-              <div class="field">
-                <label for="trabajador_domicilio">Domicilio actual</label>
-                <input type="text" id="trabajador_domicilio" placeholder="Calle, sector, municipio o ciudad" />
+              <div class="wizard-tools">
+                <button class="btn btn-outline btn-sm" id="btnSample" type="button">Cargar ejemplo</button>
+                <button class="btn btn-outline btn-sm" id="btnSaveCase" type="button">Guardar caso</button>
+                <button class="btn btn-outline btn-sm" id="btnExportJson" type="button">Exportar JSON</button>
+                <button class="btn btn-danger btn-sm" id="btnResetForm" type="button">Limpiar</button>
               </div>
             </div>
 
-            <h4>Datos del empleador</h4>
-            <div class="grid-2">
-              <div class="field">
-                <label for="empleador_nombre">Nombre o razón social de la empresa *</label>
-                <input type="text" id="empleador_nombre" placeholder="Ej. Comercial Ejemplo, S.R.L." />
+            <!-- Barra de progreso -->
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span id="progressLabel">Paso 1 de 5: Trabajador y empleador</span>
+                <span id="progressPercent">20%</span>
               </div>
-              <div class="field">
-                <label for="empleador_rnc">RNC (opcional)</label>
-                <input type="text" id="empleador_rnc" placeholder="Ej. 1-31-00000-1" />
-              </div>
-              <div class="field">
-                <label for="empleador_direccion">Dirección del lugar de trabajo / empresa</label>
-                <input type="text" id="empleador_direccion" placeholder="Dirección del negocio o empresa" />
-              </div>
-              <div class="field">
-                <label for="empleador_representante">Representante o encargado (opcional)</label>
-                <input type="text" id="empleador_representante" placeholder="Ej. Gerente General o Recursos Humanos" />
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressFill" style="width:20%;"></div>
               </div>
             </div>
 
-            <div class="wizard-footer">
-              <button class="btn btn-outline" id="btnBackHome1" type="button">&larr; Volver al catálogo</button>
-              <button class="btn btn-primary" data-next="2" type="button">Siguiente: Fechas y salario &rarr;</button>
-            </div>
-          </div>
-
-          <!-- PASO 2: FECHAS, SALARIO Y TIPO DE TERMINACIÓN -->
-          <div class="card step-panel hidden" data-step="2">
-            <h3>Paso 2: Fechas, salario y tipo de terminación</h3>
-
-            <div class="grid-2">
-              <div class="field">
-                <label for="fecha_ingreso">Fecha de ingreso *</label>
-                <input type="date" id="fecha_ingreso" />
-              </div>
-              <div class="field">
-                <label for="fecha_terminacion">Fecha de terminación *</label>
-                <input type="date" id="fecha_terminacion" />
-              </div>
-              <div class="field">
-                <label for="salario_mensual">Salario mensual ordinario promedio (RD$) *</label>
-                <input type="number" id="salario_mensual" inputmode="decimal" min="0" step="0.01" placeholder="Ej. 35000" />
-                <span class="help">Salario ordinario bruto mensual antes de descuentos de TSS o ISR.</span>
-              </div>
-              <div class="field">
-                <label for="comisiones_mensuales">Comisiones promedio mensuales si aplican (RD$)</label>
-                <input type="number" id="comisiones_mensuales" inputmode="decimal" min="0" step="0.01" value="0" />
-                <span class="help">Se suman al salario mensual ordinario para dividir entre 23.83.</span>
-              </div>
+            <!-- Navegación por pestañas de pasos -->
+            <div class="stepper" id="stepper" role="tablist" aria-label="Pasos del asistente">
+              <button class="step-pill current" data-step="1" type="button">1. Partes</button>
+              <button class="step-pill" data-step="2" type="button">2. Fechas y salario</button>
+              <button class="step-pill" data-step="3" type="button">3. Derechos y pruebas</button>
+              <button class="step-pill" data-step="4" type="button">4. Resultado</button>
+              <button class="step-pill" data-step="5" type="button">5. Documentos</button>
             </div>
 
-            <div class="field">
-              <label for="tipo_terminacion">Tipo de terminación de la relación laboral *</label>
-              <select id="tipo_terminacion">
-                <option value="desahucio_empleador">Desahucio del empleador (te cancelaron sin alegar falta)</option>
-                <option value="despido_justificado">Despido (el empleador alega una falta del trabajador)</option>
-                <option value="dimision_trabajador">Dimisión (saliste por incumplimiento o falta grave del empleador)</option>
-                <option value="renuncia_trabajador">Renuncia / desahucio del trabajador (decisión voluntaria)</option>
-                <option value="mutuo_acuerdo">Mutuo acuerdo</option>
-                <option value="otro">Otro motivo</option>
-              </select>
-              <span class="help">
-                En <strong>despido</strong> o <strong>dimisión</strong>, el preaviso y la cesantía requieren calificación judicial si no hay acuerdo; por eso se muestran separados como <em>escenario condicional</em>.
-              </span>
+            <!-- Caja de errores de validación -->
+            <div id="validationBox" class="alert-box alert-danger hidden" role="alert">
+              <strong>Revisa estos campos antes de continuar:</strong>
+              <ul id="validationErrors" class="error-list"></ul>
             </div>
 
-            <div class="wizard-footer">
-              <button class="btn btn-outline" data-prev="1" type="button">&larr; Anterior</button>
-              <button class="btn btn-primary" data-next="3" type="button">Siguiente: Derechos y pruebas &rarr;</button>
-            </div>
-          </div>
+            <!-- PASO 1: DATOS DE LAS PARTES -->
+            <div class="card step-panel" data-step="1">
+              <h3>Paso 1: Datos del trabajador(a) y del empleador</h3>
+              <p class="muted-text">Estos datos completarán automáticamente las cartas, la solicitud de conciliación y el borrador de demanda.</p>
 
-          <!-- PASO 3: DERECHOS ADQUIRIDOS, MONTOS, HECHOS Y EVIDENCIAS -->
-          <div class="card step-panel hidden" data-step="3">
-            <h3>Paso 3: Derechos adquiridos, montos adicionales y evidencias</h3>
-
-            <div class="grid-2">
               <div class="field">
-                <label for="preaviso_dado">¿Te dieron preaviso antes de terminar?</label>
-                <select id="preaviso_dado">
-                  <option value="false">No, no me dieron preaviso</option>
-                  <option value="true">Sí, me dieron preaviso</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="preaviso_dias_dados">Días de preaviso efectivamente trabajados/dados</label>
-                <input type="number" id="preaviso_dias_dados" inputmode="numeric" min="0" step="1" value="0" />
-                <span class="help">Se descuentan de los días legales de preaviso sin bajar de cero.</span>
+                <label for="case_name">Nombre para identificar este caso en tu dispositivo</label>
+                <input type="text" id="case_name" placeholder="Ej. Reclamo laboral - Juan Pérez" />
               </div>
 
-              <div class="field">
-                <label for="vacaciones_dias_disfrutados">Días de vacaciones ya disfrutados del período actual</label>
-                <input type="number" id="vacaciones_dias_disfrutados" inputmode="numeric" min="0" step="1" value="0" />
-                <span class="help">Si no tomaste vacaciones del último período, déjalo en 0.</span>
-              </div>
-
-              <div class="field">
-                <label for="salario_ordinario_anual">Salario ordinario ganado en el año calendario (RD$)</label>
-                <div class="input-with-btn">
-                  <input type="number" id="salario_ordinario_anual" inputmode="decimal" min="0" step="0.01" value="0" />
-                  <button class="btn btn-outline btn-sm" id="btnEstimateAnnual" type="button">Estimar</button>
+              <h4 class="sub-heading">Datos del trabajador(a)</h4>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="trabajador_nombre">Nombre completo *</label>
+                  <input type="text" id="trabajador_nombre" placeholder="Ej. María Elena Pérez Gómez" autocomplete="name" />
                 </div>
-                <span class="help">Base para el Salario de Navidad (total ganado en el año &divide; 12).</span>
+                <div class="field">
+                  <label for="trabajador_cedula">Cédula de identidad (opcional)</label>
+                  <input type="text" id="trabajador_cedula" placeholder="Ej. 001-1234567-8" />
+                </div>
+                <div class="field">
+                  <label for="trabajador_puesto">Puesto o cargo desempeñado</label>
+                  <input type="text" id="trabajador_puesto" placeholder="Ej. Vendedor, Chofer, Auxiliar" />
+                </div>
+                <div class="field">
+                  <label for="trabajador_telefono">Teléfono de contacto</label>
+                  <input type="tel" id="trabajador_telefono" placeholder="Ej. 809-555-0100" />
+                </div>
+                <div class="field">
+                  <label for="trabajador_correo">Correo electrónico (opcional)</label>
+                  <input type="email" id="trabajador_correo" placeholder="Ej. correo@ejemplo.com" />
+                </div>
+                <div class="field">
+                  <label for="trabajador_domicilio">Domicilio actual</label>
+                  <input type="text" id="trabajador_domicilio" placeholder="Calle, sector, municipio o ciudad" />
+                </div>
+              </div>
+
+              <h4 class="sub-heading">Datos del empleador</h4>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="empleador_nombre">Nombre o razón social de la empresa *</label>
+                  <input type="text" id="empleador_nombre" placeholder="Ej. Comercial Ejemplo, S.R.L." />
+                </div>
+                <div class="field">
+                  <label for="empleador_rnc">RNC (opcional)</label>
+                  <input type="text" id="empleador_rnc" placeholder="Ej. 1-31-00000-1" />
+                </div>
+                <div class="field">
+                  <label for="empleador_direccion">Dirección del lugar de trabajo / empresa</label>
+                  <input type="text" id="empleador_direccion" placeholder="Dirección del negocio o empresa" />
+                </div>
+                <div class="field">
+                  <label for="empleador_representante">Representante o encargado (opcional)</label>
+                  <input type="text" id="empleador_representante" placeholder="Ej. Gerente General o Recursos Humanos" />
+                </div>
+              </div>
+
+              <div class="wizard-footer">
+                <button class="btn btn-outline" id="btnBackHome1" type="button">&larr; Volver al catálogo</button>
+                <button class="btn btn-primary" data-next="2" type="button">Siguiente: Fechas y salario &rarr;</button>
+              </div>
+            </div>
+
+            <!-- PASO 2: FECHAS, SALARIO Y TIPO DE TERMINACIÓN -->
+            <div class="card step-panel hidden" data-step="2">
+              <h3>Paso 2: Fechas, salario y tipo de terminación</h3>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fecha_ingreso">Fecha de ingreso *</label>
+                  <input type="date" id="fecha_ingreso" />
+                </div>
+                <div class="field">
+                  <label for="fecha_terminacion">Fecha de terminación *</label>
+                  <input type="date" id="fecha_terminacion" />
+                </div>
+                <div class="field">
+                  <label for="salario_mensual">Salario mensual ordinario promedio (RD$) *</label>
+                  <input type="number" id="salario_mensual" inputmode="decimal" min="0" step="0.01" placeholder="Ej. 35000" />
+                  <span class="help">Salario ordinario bruto mensual antes de descuentos de TSS o ISR.</span>
+                </div>
+                <div class="field">
+                  <label for="comisiones_mensuales">Comisiones promedio mensuales si aplican (RD$)</label>
+                  <input type="number" id="comisiones_mensuales" inputmode="decimal" min="0" step="0.01" value="0" />
+                  <span class="help">Se suman al salario mensual ordinario para dividir entre 23.83.</span>
+                </div>
               </div>
 
               <div class="field">
-                <label for="tope_cinco_salarios_minimos">Tope editable de 5 salarios mínimos para Navidad (RD$, opcional)</label>
-                <input type="number" id="tope_cinco_salarios_minimos" inputmode="decimal" min="0" step="0.01" value="0" />
-                <span class="help">Si ingresas un monto mayor a 0, el Salario de Navidad no superará ese tope.</span>
+                <label for="tipo_terminacion">Tipo de terminación de la relación laboral *</label>
+                <select id="tipo_terminacion">
+                  <option value="desahucio_empleador">Desahucio del empleador (te cancelaron sin alegar falta)</option>
+                  <option value="despido_justificado">Despido (el empleador alega una falta del trabajador)</option>
+                  <option value="dimision_trabajador">Dimisión (saliste por incumplimiento o falta grave del empleador)</option>
+                  <option value="renuncia_trabajador">Renuncia / desahucio del trabajador (decisión voluntaria)</option>
+                  <option value="mutuo_acuerdo">Mutuo acuerdo</option>
+                  <option value="otro">Otro motivo</option>
+                </select>
+                <span class="help">
+                  En <strong>despido</strong> o <strong>dimisión</strong>, el preaviso y la cesantía requieren calificación judicial si no hay acuerdo; por eso se muestran separados como <em>escenario condicional</em>.
+                </span>
+              </div>
+
+              <div class="wizard-footer">
+                <button class="btn btn-outline" data-prev="1" type="button">&larr; Anterior</button>
+                <button class="btn btn-primary" data-next="3" type="button">Siguiente: Derechos y pruebas &rarr;</button>
+              </div>
+            </div>
+
+            <!-- PASO 3: DERECHOS ADQUIRIDOS, MONTOS, HECHOS Y EVIDENCIAS -->
+            <div class="card step-panel hidden" data-step="3">
+              <h3>Paso 3: Derechos adquiridos, montos adicionales y evidencias</h3>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="preaviso_dado">¿Te dieron preaviso antes de terminar?</label>
+                  <select id="preaviso_dado">
+                    <option value="false">No, no me dieron preaviso</option>
+                    <option value="true">Sí, me dieron preaviso</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="preaviso_dias_dados">Días de preaviso efectivamente trabajados/dados</label>
+                  <input type="number" id="preaviso_dias_dados" inputmode="numeric" min="0" step="1" value="0" />
+                  <span class="help">Se descuentan de los días legales de preaviso sin bajar de cero.</span>
+                </div>
+
+                <div class="field">
+                  <label for="vacaciones_dias_disfrutados">Días de vacaciones ya disfrutados del período actual</label>
+                  <input type="number" id="vacaciones_dias_disfrutados" inputmode="numeric" min="0" step="1" value="0" />
+                  <span class="help">Si no tomaste vacaciones del último período, déjalo en 0.</span>
+                </div>
+
+                <div class="field">
+                  <label for="salario_ordinario_anual">Salario ordinario ganado en el año calendario (RD$)</label>
+                  <div class="input-with-btn">
+                    <input type="number" id="salario_ordinario_anual" inputmode="decimal" min="0" step="0.01" value="0" />
+                    <button class="btn btn-outline btn-sm" id="btnEstimateAnnual" type="button">Estimar</button>
+                  </div>
+                  <span class="help">Base para el Salario de Navidad (total ganado en el año &divide; 12).</span>
+                </div>
+
+                <div class="field">
+                  <label for="tope_cinco_salarios_minimos">Tope editable de 5 salarios mínimos para Navidad (RD$, opcional)</label>
+                  <input type="number" id="tope_cinco_salarios_minimos" inputmode="decimal" min="0" step="0.01" value="0" />
+                  <span class="help">Si ingresas un monto mayor a 0, el Salario de Navidad no superará ese tope.</span>
+                </div>
+
+                <div class="field">
+                  <label for="salarios_pendientes">Salarios trabajados pendientes de pago (RD$)</label>
+                  <input type="number" id="salarios_pendientes" inputmode="decimal" min="0" step="0.01" value="0" />
+                </div>
+
+                <div class="field">
+                  <label for="otros_montos">Otros montos adeudados o acordados (RD$)</label>
+                  <input type="number" id="otros_montos" inputmode="decimal" min="0" step="0.01" value="0" />
+                  <span class="help">Horas extras, bonificación o suma pactada por mutuo acuerdo.</span>
+                </div>
+
+                <div class="field">
+                  <label for="otros_montos_descripcion">Descripción de otros montos (opcional)</label>
+                  <input type="text" id="otros_montos_descripcion" placeholder="Ej. Horas extras y bonificación" />
+                </div>
+
+                <div class="field">
+                  <label for="dias_retraso_art86">Días de retraso tras los 10 días (Art. 86, opcional)</label>
+                  <input type="number" id="dias_retraso_art86" inputmode="numeric" min="0" step="1" value="0" />
+                  <span class="help">Referencia informativa: 1 día de salario por cada día de demora tras 10 días.</span>
+                </div>
               </div>
 
               <div class="field">
-                <label for="salarios_pendientes">Salarios trabajados pendientes de pago (RD$)</label>
-                <input type="number" id="salarios_pendientes" inputmode="decimal" min="0" step="0.01" value="0" />
+                <label for="hechos">Relato breve de los hechos</label>
+                <textarea id="hechos" placeholder="Describe en tus palabras cuándo y cómo terminó la relación laboral y qué montos quedaron pendientes."></textarea>
               </div>
 
               <div class="field">
-                <label for="otros_montos">Otros montos adeudados o acordados (RD$)</label>
-                <input type="number" id="otros_montos" inputmode="decimal" min="0" step="0.01" value="0" />
-                <span class="help">Horas extras, bonificación o suma pactada por mutuo acuerdo.</span>
+                <label>Evidencias y pruebas que tienes disponibles</label>
+                <div class="checkbox-list" id="pruebasCheckboxes">
+                  <label class="checkbox-item"><input type="checkbox" value="Carta de trabajo o contrato laboral" /><span>Carta de trabajo o contrato laboral</span></label>
+                  <label class="checkbox-item"><input type="checkbox" value="Volantes de pago, recibos o transferencias bancarias" /><span>Volantes de pago o transferencias bancarias</span></label>
+                  <label class="checkbox-item"><input type="checkbox" value="Historial de cotización en TSS" /><span>Historial de cotización en TSS</span></label>
+                  <label class="checkbox-item"><input type="checkbox" value="Carta de desahucio, despido o dimisión" /><span>Carta de desahucio, despido o dimisión</span></label>
+                  <label class="checkbox-item"><input type="checkbox" value="Mensajes de WhatsApp o correos electrónicos" /><span>Mensajes de WhatsApp o correos</span></label>
+                  <label class="checkbox-item"><input type="checkbox" value="Testigos (compañeros de trabajo u otras personas)" /><span>Testigos</span></label>
+                </div>
               </div>
 
               <div class="field">
-                <label for="otros_montos_descripcion">Descripción de otros montos (opcional)</label>
-                <input type="text" id="otros_montos_descripcion" placeholder="Ej. Horas extras y bonificación" />
+                <label for="pruebas_adicionales">Otras evidencias o notas (opcional)</label>
+                <input type="text" id="pruebas_adicionales" placeholder="Ej. Registro de ponche, carnet, fotos de horarios" />
               </div>
 
-              <div class="field">
-                <label for="dias_retraso_art86">Días de retraso tras los 10 días (Art. 86, opcional)</label>
-                <input type="number" id="dias_retraso_art86" inputmode="numeric" min="0" step="1" value="0" />
-                <span class="help">Referencia informativa: 1 día de salario por cada día de demora tras 10 días.</span>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="hechos">Relato breve de los hechos</label>
-              <textarea id="hechos" placeholder="Describe en tus palabras cuándo y cómo terminó la relación laboral y qué montos quedaron pendientes."></textarea>
-            </div>
-
-            <div class="field">
-              <label>Evidencias y pruebas que tienes disponibles</label>
-              <div class="checkbox-list" id="pruebasCheckboxes">
-                <label class="checkbox-item"><input type="checkbox" value="Carta de trabajo o contrato laboral" /><span>Carta de trabajo o contrato laboral</span></label>
-                <label class="checkbox-item"><input type="checkbox" value="Volantes de pago, recibos o transferencias bancarias" /><span>Volantes de pago o transferencias bancarias</span></label>
-                <label class="checkbox-item"><input type="checkbox" value="Historial de cotización en TSS" /><span>Historial de cotización en TSS</span></label>
-                <label class="checkbox-item"><input type="checkbox" value="Carta de desahucio, despido o dimisión" /><span>Carta de desahucio, despido o dimisión</span></label>
-                <label class="checkbox-item"><input type="checkbox" value="Mensajes de WhatsApp o correos electrónicos" /><span>Mensajes de WhatsApp o correos</span></label>
-                <label class="checkbox-item"><input type="checkbox" value="Testigos (compañeros de trabajo u otras personas)" /><span>Testigos</span></label>
+              <div class="wizard-footer">
+                <button class="btn btn-outline" data-prev="2" type="button">&larr; Anterior</button>
+                <button class="btn btn-accent" id="btnCalculateStep" type="button">Calcular montos y plazos &rarr;</button>
               </div>
             </div>
 
-            <div class="field">
-              <label for="pruebas_adicionales">Otras evidencias o notas (opcional)</label>
-              <input type="text" id="pruebas_adicionales" placeholder="Ej. Registro de ponche, carnet, fotos de horarios" />
+            <!-- PASO 4: RESULTADOS Y PLAZOS -->
+            <div class="card step-panel hidden" data-step="4">
+              <h3>Paso 4: Desglose estimado, plazos de prescripción y ruta</h3>
+              <div id="resultsContainer"></div>
+
+              <div class="wizard-footer">
+                <button class="btn btn-outline" data-prev="3" type="button">&larr; Modificar datos</button>
+                <button class="btn btn-primary" id="btnGoDocuments" type="button">Generar documentos listos &rarr;</button>
+              </div>
             </div>
 
-            <div class="wizard-footer">
-              <button class="btn btn-outline" data-prev="2" type="button">&larr; Anterior</button>
-              <button class="btn btn-accent" id="btnCalculateStep" type="button">Calcular montos y plazos &rarr;</button>
-            </div>
-          </div>
+            <!-- PASO 5: GENERADOR DE DOCUMENTOS -->
+            <div class="card step-panel hidden" data-step="5">
+              <h3>Paso 5: Documentos generados listos para usar</h3>
+              <p class="muted-text">
+                Selecciona cada documento para revisarlo. Puedes imprimirlo o guardarlo como PDF desde tu celular, copiar el texto al portapapeles o descargarlo en formato TXT o HTML.
+              </p>
 
-          <!-- PASO 4: RESULTADOS Y PLAZOS -->
-          <div class="card step-panel hidden" data-step="4">
-            <h3>Paso 4: Desglose estimado, plazos de prescripción y ruta</h3>
-            <div id="resultsContainer"></div>
+              <div class="doc-tabs" id="docTabs" role="tablist"></div>
 
-            <div class="wizard-footer">
-              <button class="btn btn-outline" data-prev="3" type="button">&larr; Modificar datos</button>
-              <button class="btn btn-primary" id="btnGoDocuments" type="button">Generar documentos listos &rarr;</button>
-            </div>
-          </div>
+              <div class="doc-actions">
+                <button class="btn btn-primary btn-sm" id="btnPrintDoc" type="button">Imprimir / Guardar PDF</button>
+                <button class="btn btn-accent btn-sm" id="btnCopyDoc" type="button">Copiar texto</button>
+                <button class="btn btn-outline btn-sm" id="btnDownloadTxt" type="button">Descargar TXT</button>
+                <button class="btn btn-outline btn-sm" id="btnDownloadHtml" type="button">Descargar HTML</button>
+              </div>
 
-          <!-- PASO 5: GENERADOR DE DOCUMENTOS -->
-          <div class="card step-panel hidden" data-step="5">
-            <h3>Paso 5: Documentos generados listos para usar</h3>
-            <p class="muted-text">
-              Selecciona cada documento para revisarlo. Puedes imprimirlo o guardarlo como PDF desde tu celular, copiar el texto al portapapeles o descargarlo en formato TXT o HTML.
-            </p>
+              <div id="docPreview" class="doc-preview">Completa los datos y calcula primero tu caso para visualizar los documentos.</div>
 
-            <div class="doc-tabs" id="docTabs" role="tablist"></div>
-
-            <div class="doc-actions">
-              <button class="btn btn-primary btn-sm" id="btnPrintDoc" type="button">Imprimir / Guardar PDF</button>
-              <button class="btn btn-accent btn-sm" id="btnCopyDoc" type="button">Copiar texto</button>
-              <button class="btn btn-outline btn-sm" id="btnDownloadTxt" type="button">Descargar TXT</button>
-              <button class="btn btn-outline btn-sm" id="btnDownloadHtml" type="button">Descargar HTML</button>
-            </div>
-
-            <div id="docPreview" class="doc-preview">Completa los datos y calcula primero tu caso para visualizar los documentos.</div>
-
-            <div class="wizard-footer">
-              <button class="btn btn-outline" data-prev="4" type="button">&larr; Volver a resultados</button>
-              <button class="btn btn-accent" id="btnSaveCaseEnd" type="button">Guardar caso en este dispositivo</button>
+              <div class="wizard-footer">
+                <button class="btn btn-outline" data-prev="4" type="button">&larr; Volver a resultados</button>
+                <button class="btn btn-accent" id="btnSaveCaseEnd" type="button">Guardar caso en este dispositivo</button>
+              </div>
             </div>
           </div>
         </div>
