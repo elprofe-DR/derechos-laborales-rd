@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2942" />
+  <meta name="description" content="Guía ciudadana, calculadora de prestaciones laborales (preaviso, cesantía, vacaciones y salario de Navidad) y generador de documentos según el Código de Trabajo de República Dominicana (Ley 16-92)." />
+  <title>Derechos Laborales RD | Calculadora y Documentos (Ley 16-92)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de navegación principal -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#inicio" class="brand" id="brandHomeLink">
+        <span class="brand-badge">RD · Ley 16-92</span>
+        <h1>Derechos Laborales RD</h1>
+        <p>Guía clara, calculadora y borradores ciudadanos</p>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#guia-derechos" class="nav-link">Guía legal</a>
+        <a href="#plazos-art86" class="nav-link">Plazos y Art. 86</a>
+        <a href="#herramienta" class="nav-link nav-link-cta" id="navOpenTool">Calculadora y Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Aviso legal permanente -->
+  <div class="disclaimer-bar" role="region" aria-label="Aviso legal importante">
+    <div class="container">
+      <strong>Aviso importante:</strong> Esta plataforma ofrece información educativa, cálculos estimados y borradores de documentos según el Código de Trabajo de la República Dominicana (Ley 16-92). <strong>No es asesoría legal</strong>, no sustituye a un abogado ni al Ministerio de Trabajo, y <strong>no presenta ni deposita trámites</strong> ante entidades públicas ni tribunales.
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO / PORTADA -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill-tag">100% gratuito · Funciona en tu celular · Sin registro</span>
+          <h2>Calcula tus prestaciones laborales y prepara tus documentos en minutos</h2>
+          <p class="hero-lead">
+            Conoce cuánto te corresponde por <strong>preaviso, auxilio de cesantía, vacaciones y salario de Navidad</strong> según la Ley 16-92, verifica tus plazos de prescripción y descarga borradores listos para imprimir o guardar en PDF.
+          </p>
+          <div class="hero-actions">
+            <a href="#herramienta" class="btn btn-accent btn-lg" id="heroStartCalc">Calcular mis prestaciones</a>
+            <button type="button" class="btn btn-outline-light btn-lg" id="heroLoadSample">Probar con ejemplo real</button>
+          </div>
+          <p class="hero-privacy">
+            Tus datos nunca salen de tu teléfono o computadora: todo se procesa y guarda localmente en tu navegador.
+          </p>
+        </div>
+
+        <aside class="hero-card" aria-label="Resumen rápido de herramientas">
+          <h3>¿Qué puedes hacer aquí?</h3>
+          <ul class="check-list">
+            <li><strong>Estimar montos en RD$:</strong> Cálculo automático usando el divisor legal de 23.83 días.</li>
+            <li><strong>Controlar plazos críticos:</strong> Fechas límite de 2 y 3 meses para evitar que tu derecho prescriba.</li>
+            <li><strong>Generar 4 documentos clave:</strong> Carta de reclamación al empleador, solicitud de conciliación al Ministerio de Trabajo, lista de evidencias y borrador de demanda laboral (Art. 509).</li>
+            <li><strong>Guardar casos sin internet:</strong> Exporta e importa tus casos en JSON o imprímelos en PDF.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: GUÍA EN LENGUAJE CLARO -->
+    <section id="guia-derechos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Código de Trabajo · Ley 16-92</span>
+          <h2>¿Qué son tus derechos y prestaciones y cómo se calculan?</h2>
+          <p>
+            Antes de calcular, entiende la diferencia entre <strong>derechos adquiridos</strong> (te corresponden siempre, sin importar cómo salgas) y <strong>prestaciones laborales</strong> (dependen de quién y cómo terminó el contrato).
+          </p>
+        </div>
+
+        <div class="formula-banner">
+          <strong>Fórmula base del salario diario:</strong>
+          <span>Salario mensual ordinario promedio (incluyendo comisiones regulares) &divide; <strong>23.83</strong> = Salario diario estimado.</span>
+        </div>
+
+        <div class="grid-2 edu-grid">
+          <!-- Preaviso -->
+          <article class="edu-card">
+            <div class="edu-card-head">
+              <span class="badge badge-cond">Prestación · Art. 76</span>
+              <h3>1. Preaviso</h3>
+            </div>
+            <p>
+              Es el aviso previo que debe dar la parte que decide terminar el contrato sin alegar falta (desahucio). Si el empleador te cancela sin avisarte con anticipación, debe pagarte esos días en dinero.
+            </p>
+            <div class="table-wrap">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>Tiempo trabajado</th>
+                    <th>Días de preaviso</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Menos de 3 meses</td>
+                    <td>0 días</td>
+                  </tr>
+                  <tr>
+                    <td>De 3 a 6 meses</td>
+                    <td>7 días de salario</td>
+                  </tr>
+                  <tr>
+                    <td>Más de 6 meses a menos de 1 año</td>
+                    <td>14 días de salario</td>
+                  </tr>
+                  <tr>
+                    <td>1 año o más</td>
+                    <td>28 días de salario</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Cesantía -->
+          <article class="edu-card">
+            <div class="edu-card-head">
+              <span class="badge badge-cond">Prestación · Art. 80</span>
+              <h3>2. Auxilio de cesantía</h3>
+            </div>
+            <p>
+              Es una indemnización por antigüedad que paga el empleador cuando ejerce el desahucio, cuando comete un despido injustificado o cuando el trabajador dimite con causa justa.
+            </p>
+            <div class="table-wrap">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>Antigüedad</th>
+                    <th>Días de cesantía</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>3 a 6 meses</td>
+                    <td>6 días</td>
+                  </tr>
+                  <tr>
+                    <td>Más de 6 meses a menos de 1 año</td>
+                    <td>13 días</td>
+                  </tr>
+                  <tr>
+                    <td>1 año a menos de 5 años</td>
+                    <td>21 días por cada año</td>
+                  </tr>
+                  <tr>
+                    <td>5 años o más</td>
+                    <td>23 días por cada año</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="edu-note">
+              * Las fracciones de año mayores de 3 meses suman 6 días; mayores de 6 meses suman 13 días.
+            </p>
+          </article>
+
+          <!-- Vacaciones -->
+          <article class="edu-card">
+            <div class="edu-card-head">
+              <span class="badge badge-acq">Derecho adquirido · Arts. 177 y 180</span>
+              <h3>3. Vacaciones</h3>
+            </div>
+            <p>
+              Descanso anual remunerado. Si el contrato termina sin haberlas tomado, deben pagártelas en dinero. <strong>Se pagan siempre</strong>, incluso si renuncias o eres despedido con causa.
+            </p>
+            <ul class="clean-bullets">
+              <li><strong>De 1 a menos de 5 años:</strong> 14 días de salario ordinario.</li>
+              <li><strong>5 años o más:</strong> 18 días de salario ordinario.</li>
+              <li><strong>Escala proporcional (sin cumplir el año):</strong> Desde los 5 meses (6 días) hasta los 11 meses (12 días).</li>
+            </ul>
+          </article>
+
+          <!-- Salario de Navidad -->
+          <article class="edu-card">
+            <div class="edu-card-head">
+              <span class="badge badge-acq">Derecho adquirido · Art. 219</span>
+              <h3>4. Salario de Navidad (Regalía)</h3>
+            </div>
+            <p>
+              Es la duodécima parte (1/12) de todo el salario ordinario ganado por el trabajador dentro del año calendario (de enero a diciembre). <strong>También es un derecho adquirido</strong> en cualquier salida.
+            </p>
+            <ul class="clean-bullets">
+              <li><strong>Cálculo:</strong> Total de salarios ordinarios ganados en el año &divide; 12.</li>
+              <li><strong>Tope legal:</strong> La ley establece un límite máximo equivalente a cinco (5) salarios mínimos legalmente establecidos.</li>
+              <li><strong>Exención:</strong> Está exento del Impuesto Sobre la Renta (ISR) hasta ese tope legal.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: PLAZOS DE PRESCRIPCIÓN Y ARTÍCULO 86 -->
+    <section id="plazos-art86" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow-danger">Alertas críticas de tiempo</span>
+          <h2>Plazos de prescripción y regla del Artículo 86</h2>
+          <p>
+            En materia laboral dominicana los plazos son muy cortos. Si dejas pasar la fecha límite sin actuar formalmente, puedes perder el derecho a reclamar en los tribunales.
+          </p>
+        </div>
+
+        <div class="grid-3 deadline-grid">
+          <article class="deadline-card deadline-danger">
+            <div class="deadline-num">2 MESES</div>
+            <h3>Prescripción por despido, dimisión, desahucio o cesantía</h3>
+            <p>
+              Tienes exactamente <strong>2 meses calendario</strong> a partir de la fecha de terminación del contrato para demandar por despido injustificado, dimisión, desahucio o pago de auxilio de cesantía (Art. 702).
+            </p>
+          </article>
+
+          <article class="deadline-card deadline-warn">
+            <div class="deadline-num">3 MESES</div>
+            <h3>Prescripción para otras acciones laborales</h3>
+            <p>
+              Todas las demás acciones derivadas del contrato de trabajo (salarios caídos o pendientes, vacaciones, horas extras, bonificaciones, etc.) prescriben a los <strong>3 meses</strong> desde la terminación (Art. 703).
+            </p>
+          </article>
+
+          <article class="deadline-card deadline-info">
+            <div class="deadline-num">10 DÍAS · ART. 86</div>
+            <h3>Penalidad por pago tardío de prestaciones</h3>
+            <p>
+              El empleador dispone de <strong>10 días</strong> tras la terminación para pagar el preaviso y la cesantía. Pasado ese plazo, el Art. 86 establece una suma igual a <strong>un día de salario por cada día de retardo</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: APLICACIÓN INTERACTIVA (CALCULADORA + DOCUMENTOS) -->
+    <section id="herramienta" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Herramienta interactiva</span>
+          <h2>Asistente ciudadano: Calculadora y Generador de Documentos</h2>
+          <p>
+            Completa tus datos paso a paso o carga un ejemplo para ver los montos estimados y generar tus borradores al instante.
+          </p>
+        </div>
+
+        <div class="tool-toolbar">
+          <button class="btn btn-outline btn-sm" id="btnGoHome" type="button">Catálogo y casos guardados</button>
+          <button class="btn btn-outline btn-sm" id="btnLoadSampleTop" type="button">Cargar ejemplo</button>
+          <button class="btn btn-outline btn-sm" id="btnImportJsonTop" type="button">Importar caso (.json)</button>
+          <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden" />
+        </div>
+
+        <!-- VISTA INICIAL DE LA HERRAMIENTA: CATÁLOGO ESCALABLE + CASOS GUARDADOS -->
+        <div id="viewHome">
+          <div class="card">
+            <h3>Trámites y asistentes disponibles</h3>
+            <p class="muted-text">
+              Arquitectura modular preparada para incorporar nuevos trámites ciudadanos de República Dominicana. Selecciona el módulo activo:
+            </p>
+            <div id="proceduresGrid" class="grid-2"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-flex-head">
+              <h3>Casos guardados en este dispositivo</h3>
+              <button class="btn btn-outline btn-sm" id="btnRefreshCases" type="button">Actualizar lista</button>
+            </div>
+            <div id="savedCasesList"></div>
+          </div>
+        </div>
+
+        <!-- VISTA ASISTENTE GUIADO (5 PASOS) -->
+        <div id="viewWizard" class="hidden">
+          <div class="card wizard-header-card">
+            <div>
+              <span class="badge badge-active">República Dominicana · Ley 16-92</span>
+              <h3>Reclamo de prestaciones y derechos laborales</h3>
+            </div>
+            <div class="wizard-tools">
+              <button class="btn btn-outline btn-sm" id="btnSample" type="button">Cargar ejemplo</button>
+              <button class="btn btn-outline btn-sm" id="btnSaveCase" type="button">Guardar caso</button>
+              <button class="btn btn-outline btn-sm" id="btnExportJson" type="button">Exportar JSON</button>
+              <button class="btn btn-danger btn-sm" id="btnResetForm" type="button">Limpiar</button>
+            </div>
+          </div>
+
+          <!-- Barra de progreso -->
+          <div class="progress-wrap">
+            <div class="progress-header">
+              <span id="progressLabel">Paso 1 de 5: Trabajador y empleador</span>
+              <span id="progressPercent">20%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="progressFill" style="width:20%;"></div>
+            </div>
+          </div>
+
+          <!-- Navegación por pestañas de pasos -->
+          <div class="stepper" id="stepper" role="tablist" aria-label="Pasos del asistente">
+            <button class="step-pill current" data-step="1" type="button">1. Partes</button>
+            <button class="step-pill" data-step="2" type="button">2. Fechas y salario</button>
+            <button class="step-pill" data-step="3" type="button">3. Derechos y pruebas</button>
+            <button class="step-pill" data-step="4" type="button">4. Resultado</button>
+            <button class="step-pill" data-step="5" type="button">5. Documentos</button>
+          </div>
+
+          <!-- Caja de errores de validación -->
+          <div id="validationBox" class="alert-box alert-danger hidden" role="alert">
+            <strong>Revisa estos campos antes de continuar:</strong>
+            <ul id="validationErrors" class="error-list"></ul>
+          </div>
+
+          <!-- PASO 1: DATOS DE LAS PARTES -->
+          <div class="card step-panel" data-step="1">
+            <h3>Paso 1: Datos del trabajador(a) y del empleador</h3>
+            <p class="muted-text">Estos datos completarán automáticamente las cartas, la solicitud de conciliación y el borrador de demanda.</p>
+
+            <div class="field">
+              <label for="case_name">Nombre para identificar este caso en tu dispositivo</label>
+              <input type="text" id="case_name" placeholder="Ej. Reclamo laboral - Juan Pérez" />
+            </div>
+
+            <h4>Datos del trabajador(a)</h4>
+            <div class="grid-2">
+              <div class="field">
+                <label for="trabajador_nombre">Nombre completo *</label>
+                <input type="text" id="trabajador_nombre" placeholder="Ej. María Elena Pérez Gómez" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="trabajador_cedula">Cédula de identidad (opcional)</label>
+                <input type="text" id="trabajador_cedula" placeholder="Ej. 001-1234567-8" />
+              </div>
+              <div class="field">
+                <label for="trabajador_puesto">Puesto o cargo desempeñado</label>
+                <input type="text" id="trabajador_puesto" placeholder="Ej. Vendedor, Chofer, Auxiliar" />
+              </div>
+              <div class="field">
+                <label for="trabajador_telefono">Teléfono de contacto</label>
+                <input type="tel" id="trabajador_telefono" placeholder="Ej. 809-555-0100" />
+              </div>
+              <div class="field">
+                <label for="trabajador_correo">Correo electrónico (opcional)</label>
+                <input type="email" id="trabajador_correo" placeholder="Ej. correo@ejemplo.com" />
+              </div>
+              <div class="field">
+                <label for="trabajador_domicilio">Domicilio actual</label>
+                <input type="text" id="trabajador_domicilio" placeholder="Calle, sector, municipio o ciudad" />
+              </div>
+            </div>
+
+            <h4>Datos del empleador</h4>
+            <div class="grid-2">
+              <div class="field">
+                <label for="empleador_nombre">Nombre o razón social de la empresa *</label>
+                <input type="text" id="empleador_nombre" placeholder="Ej. Comercial Ejemplo, S.R.L." />
+              </div>
+              <div class="field">
+                <label for="empleador_rnc">RNC (opcional)</label>
+                <input type="text" id="empleador_rnc" placeholder="Ej. 1-31-00000-1" />
+              </div>
+              <div class="field">
+                <label for="empleador_direccion">Dirección del lugar de trabajo / empresa</label>
+                <input type="text" id="empleador_direccion" placeholder="Dirección del negocio o empresa" />
+              </div>
+              <div class="field">
+                <label for="empleador_representante">Representante o encargado (opcional)</label>
+                <input type="text" id="empleador_representante" placeholder="Ej. Gerente General o Recursos Humanos" />
+              </div>
+            </div>
+
+            <div class="wizard-footer">
+              <button class="btn btn-outline" id="btnBackHome1" type="button">&larr; Volver al catálogo</button>
+              <button class="btn btn-primary" data-next="2" type="button">Siguiente: Fechas y salario &rarr;</button>
+            </div>
+          </div>
+
+          <!-- PASO 2: FECHAS, SALARIO Y TIPO DE TERMINACIÓN -->
+          <div class="card step-panel hidden" data-step="2">
+            <h3>Paso 2: Fechas, salario y tipo de terminación</h3>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="fecha_ingreso">Fecha de ingreso *</label>
+                <input type="date" id="fecha_ingreso" />
+              </div>
+              <div class="field">
+                <label for="fecha_terminacion">Fecha de terminación *</label>
+                <input type="date" id="fecha_terminacion" />
+              </div>
+              <div class="field">
+                <label for="salario_mensual">Salario mensual ordinario promedio (RD$) *</label>
+                <input type="number" id="salario_mensual" inputmode="decimal" min="0" step="0.01" placeholder="Ej. 35000" />
+                <span class="help">Salario ordinario bruto mensual antes de descuentos de TSS o ISR.</span>
+              </div>
+              <div class="field">
+                <label for="comisiones_mensuales">Comisiones promedio mensuales si aplican (RD$)</label>
+                <input type="number" id="comisiones_mensuales" inputmode="decimal" min="0" step="0.01" value="0" />
+                <span class="help">Se suman al salario mensual ordinario para dividir entre 23.83.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="tipo_terminacion">Tipo de terminación de la relación laboral *</label>
+              <select id="tipo_terminacion">
+                <option value="desahucio_empleador">Desahucio del empleador (te cancelaron sin alegar falta)</option>
+                <option value="despido_justificado">Despido (el empleador alega una falta del trabajador)</option>
+                <option value="dimision_trabajador">Dimisión (saliste por incumplimiento o falta grave del empleador)</option>
+                <option value="renuncia_trabajador">Renuncia / desahucio del trabajador (decisión voluntaria)</option>
+                <option value="mutuo_acuerdo">Mutuo acuerdo</option>
+                <option value="otro">Otro motivo</option>
+              </select>
+              <span class="help">
+                En <strong>despido</strong> o <strong>dimisión</strong>, el preaviso y la cesantía requieren calificación judicial si no hay acuerdo; por eso se muestran separados como <em>escenario condicional</em>.
+              </span>
+            </div>
+
+            <div class="wizard-footer">
+              <button class="btn btn-outline" data-prev="1" type="button">&larr; Anterior</button>
+              <button class="btn btn-primary" data-next="3" type="button">Siguiente: Derechos y pruebas &rarr;</button>
+            </div>
+          </div>
+
+          <!-- PASO 3: DERECHOS ADQUIRIDOS, MONTOS, HECHOS Y EVIDENCIAS -->
+          <div class="card step-panel hidden" data-step="3">
+            <h3>Paso 3: Derechos adquiridos, montos adicionales y evidencias</h3>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="preaviso_dado">¿Te dieron preaviso antes de terminar?</label>
+                <select id="preaviso_dado">
+                  <option value="false">No, no me dieron preaviso</option>
+                  <option value="true">Sí, me dieron preaviso</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="preaviso_dias_dados">Días de preaviso efectivamente trabajados/dados</label>
+                <input type="number" id="preaviso_dias_dados" inputmode="numeric" min="0" step="1" value="0" />
+                <span class="help">Se descuentan de los días legales de preaviso sin bajar de cero.</span>
+              </div>
+
+              <div class="field">
+                <label for="vacaciones_dias_disfrutados">Días de vacaciones ya disfrutados del período actual</label>
+                <input type="number" id="vacaciones_dias_disfrutados" inputmode="numeric" min="0" step="1" value="0" />
+                <span class="help">Si no tomaste vacaciones del último período, déjalo en 0.</span>
+              </div>
+
+              <div class="field">
+                <label for="salario_ordinario_anual">Salario ordinario ganado en el año calendario (RD$)</label>
+                <div class="input-with-btn">
+                  <input type="number" id="salario_ordinario_anual" inputmode="decimal" min="0" step="0.01" value="0" />
+                  <button class="btn btn-outline btn-sm" id="btnEstimateAnnual" type="button">Estimar</button>
+                </div>
+                <span class="help">Base para el Salario de Navidad (total ganado en el año &divide; 12).</span>
+              </div>
+
+              <div class="field">
+                <label for="tope_cinco_salarios_minimos">Tope editable de 5 salarios mínimos para Navidad (RD$, opcional)</label>
+                <input type="number" id="tope_cinco_salarios_minimos" inputmode="decimal" min="0" step="0.01" value="0" />
+                <span class="help">Si ingresas un monto mayor a 0, el Salario de Navidad no superará ese tope.</span>
+              </div>
+
+              <div class="field">
+                <label for="salarios_pendientes">Salarios trabajados pendientes de pago (RD$)</label>
+                <input type="number" id="salarios_pendientes" inputmode="decimal" min="0" step="0.01" value="0" />
+              </div>
+
+              <div class="field">
+                <label for="otros_montos">Otros montos adeudados o acordados (RD$)</label>
+                <input type="number" id="otros_montos" inputmode="decimal" min="0" step="0.01" value="0" />
+                <span class="help">Horas extras, bonificación o suma pactada por mutuo acuerdo.</span>
+              </div>
+
+              <div class="field">
+                <label for="otros_montos_descripcion">Descripción de otros montos (opcional)</label>
+                <input type="text" id="otros_montos_descripcion" placeholder="Ej. Horas extras y bonificación" />
+              </div>
+
+              <div class="field">
+                <label for="dias_retraso_art86">Días de retraso tras los 10 días (Art. 86, opcional)</label>
+                <input type="number" id="dias_retraso_art86" inputmode="numeric" min="0" step="1" value="0" />
+                <span class="help">Referencia informativa: 1 día de salario por cada día de demora tras 10 días.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="hechos">Relato breve de los hechos</label>
+              <textarea id="hechos" placeholder="Describe en tus palabras cuándo y cómo terminó la relación laboral y qué montos quedaron pendientes."></textarea>
+            </div>
+
+            <div class="field">
+              <label>Evidencias y pruebas que tienes disponibles</label>
+              <div class="checkbox-list" id="pruebasCheckboxes">
+                <label class="checkbox-item"><input type="checkbox" value="Carta de trabajo o contrato laboral" /><span>Carta de trabajo o contrato laboral</span></label>
+                <label class="checkbox-item"><input type="checkbox" value="Volantes de pago, recibos o transferencias bancarias" /><span>Volantes de pago o transferencias bancarias</span></label>
+                <label class="checkbox-item"><input type="checkbox" value="Historial de cotización en TSS" /><span>Historial de cotización en TSS</span></label>
+                <label class="checkbox-item"><input type="checkbox" value="Carta de desahucio, despido o dimisión" /><span>Carta de desahucio, despido o dimisión</span></label>
+                <label class="checkbox-item"><input type="checkbox" value="Mensajes de WhatsApp o correos electrónicos" /><span>Mensajes de WhatsApp o correos</span></label>
+                <label class="checkbox-item"><input type="checkbox" value="Testigos (compañeros de trabajo u otras personas)" /><span>Testigos</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pruebas_adicionales">Otras evidencias o notas (opcional)</label>
+              <input type="text" id="pruebas_adicionales" placeholder="Ej. Registro de ponche, carnet, fotos de horarios" />
+            </div>
+
+            <div class="wizard-footer">
+              <button class="btn btn-outline" data-prev="2" type="button">&larr; Anterior</button>
+              <button class="btn btn-accent" id="btnCalculateStep" type="button">Calcular montos y plazos &rarr;</button>
+            </div>
+          </div>
+
+          <!-- PASO 4: RESULTADOS Y PLAZOS -->
+          <div class="card step-panel hidden" data-step="4">
+            <h3>Paso 4: Desglose estimado, plazos de prescripción y ruta</h3>
+            <div id="resultsContainer"></div>
+
+            <div class="wizard-footer">
+              <button class="btn btn-outline" data-prev="3" type="button">&larr; Modificar datos</button>
+              <button class="btn btn-primary" id="btnGoDocuments" type="button">Generar documentos listos &rarr;</button>
+            </div>
+          </div>
+
+          <!-- PASO 5: GENERADOR DE DOCUMENTOS -->
+          <div class="card step-panel hidden" data-step="5">
+            <h3>Paso 5: Documentos generados listos para usar</h3>
+            <p class="muted-text">
+              Selecciona cada documento para revisarlo. Puedes imprimirlo o guardarlo como PDF desde tu celular, copiar el texto al portapapeles o descargarlo en formato TXT o HTML.
+            </p>
+
+            <div class="doc-tabs" id="docTabs" role="tablist"></div>
+
+            <div class="doc-actions">
+              <button class="btn btn-primary btn-sm" id="btnPrintDoc" type="button">Imprimir / Guardar PDF</button>
+              <button class="btn btn-accent btn-sm" id="btnCopyDoc" type="button">Copiar texto</button>
+              <button class="btn btn-outline btn-sm" id="btnDownloadTxt" type="button">Descargar TXT</button>
+              <button class="btn btn-outline btn-sm" id="btnDownloadHtml" type="button">Descargar HTML</button>
+            </div>
+
+            <div id="docPreview" class="doc-preview">Completa los datos y calcula primero tu caso para visualizar los documentos.</div>
+
+            <div class="wizard-footer">
+              <button class="btn btn-outline" data-prev="4" type="button">&larr; Volver a resultados</button>
+              <button class="btn btn-accent" id="btnSaveCaseEnd" type="button">Guardar caso en este dispositivo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Derechos Laborales RD</strong>
+        <p>
+          Herramienta ciudadana basada en el Código de Trabajo de la República Dominicana (Ley 16-92). Diseñada para funcionar en dispositivos móviles con almacenamiento local.
+        </p>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>Descargo de responsabilidad:</strong> Este sitio web prepara cálculos orientativos y borradores de documentos. <strong>No constituye asesoría legal</strong> ni representa presentación oficial ante el Ministerio de Trabajo ni ante los tribunales laborales. Consulta siempre con un abogado laboralista o acude a la Representación Local de Trabajo correspondiente.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contenedor exclusivo para impresión / Guardar como PDF -->
+  <section id="printArea" aria-hidden="true"></section>
+
+  <!-- Notificación Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Modal de confirmación personalizado -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card">
+      <h3 id="confirmTitle">Confirmar acción</h3>
+      <p id="confirmMessage"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" id="btnConfirmCancel" type="button">Cancelar</button>
+        <button class="btn btn-danger btn-sm" id="btnConfirmOk" type="button">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
